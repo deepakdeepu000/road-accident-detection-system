@@ -1,0 +1,37 @@
+# ── sentinel-engine (Python / uv) ─────────────────────────────────
+sentinel-engine/.venv/
+sentinel-engine/**/__pycache__/
+sentinel-engine/**/*.py[cod]
+sentinel-engine/.env
+sentinel-engine/.python-version
+sentinel-engine/models/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ── sentinel-vision ────────────────────────────────────────────
+sentinel-vision/node_modules/
+sentinel-vision/dist/
+sentinel-vision/.env
+sentinel-vision/*.local
+
+# ── Logs ──────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Editor / OS ───────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Docker ────────────────────────────────────────────────────────
+sentinel-engine/models/

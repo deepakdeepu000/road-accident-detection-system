@@ -1,0 +1,372 @@
+/* src/styles/tokens.css */
+:root {
+  /* Backgrounds */
+  --color-bg-base:      #F5F6F8;   /* cool near-white */
+  --color-bg-surface:   #FFFFFF;
+  --color-bg-raised:    #ECEEF2;   /* cards, inputs */
+  --color-bg-overlay:   rgba(30,40,65,0.92); /* modal backdrop */
+
+  /* Navy — primary */
+  --color-navy-900:     #0F2040;
+  --color-navy-700:     #1E3A5F;   /* primary interactive */
+  --color-navy-500:     #2D5896;
+  --color-navy-100:     #D6E4F7;
+
+  /* Alert / Accident */
+  --color-amber-500:    #F59E0B;
+  --color-red-500:      #EF4444;
+  --color-red-100:      #FEE2E2;
+
+  /* Safe / Normal */
+  --color-emerald-500:  #10B981;
+  --color-emerald-100:  #D1FAE5;
+
+  /* Text */
+  --color-text-primary:   #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-muted:     #9CA3AF;
+
+  /* Borders */
+  --color-border:       #E5E7EB;
+  --color-border-focus: #2D5896;
+
+  /* Detection label colors */
+  --color-person:  #FB923C;   /* orange */
+  --color-bike:    #22D3EE;   /* cyan */
+  --color-car:     #4ADE80;   /* green */
+  --color-truck:   #C084FC;   /* purple */
+  --color-bus:     #F87171;   /* rose */
+}
+
+/* Import from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap');
+
+:root {
+  /* Display — Syne for brand/headlines, wide-tracked */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Fira Code', monospace;  /* metrics, FPS counters */
+}
+
+/* Scale */
+.text-xs    { font-size: 11px; letter-spacing: 0.04em; }
+.text-sm    { font-size: 13px; }
+.text-base  { font-size: 15px; line-height: 1.6; }
+.text-lg    { font-size: 18px; font-weight: 600; }
+.text-xl    { font-size: 22px; font-weight: 700; }
+.text-2xl   { font-size: 28px; font-family: var(--font-display); }
+
+
+/* src/styles/tokens.css (continued) */
+
+/* ── Shell ── */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg-base);
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+/* ── Top Bar ── */
+.top-bar {
+  height: 56px;
+  background: var(--color-navy-900);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.logo em { color: var(--color-amber-500); font-style: normal; }
+
+/* ── Content Grid ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  padding: 20px 24px;
+  flex: 1;
+}
+
+/* ── Video Area ── */
+.video-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.video-container {
+  position: relative;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+
+/* Latency pulse — the signature element */
+.latency-pulse {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  border-radius: 100px;
+  padding: 4px 10px 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #fff;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-emerald-500);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.pulse-dot.warn  { background: var(--color-amber-500); }
+.pulse-dot.alert { background: var(--color-red-500); animation-duration: 0.6s; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── Upload Placeholder ── */
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 60px 40px;
+  background: var(--color-bg-surface);
+  border-radius: 10px;
+  border: 1.5px dashed var(--color-border);
+  aspect-ratio: 16/9;
+}
+
+.placeholder-message {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 340px;
+}
+
+.progress-bar-track {
+  width: 100%;
+  max-width: 400px;
+  height: 4px;
+  background: var(--color-bg-raised);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-navy-500), var(--color-navy-700));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── Side Panel ── */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-card {
+  background: var(--color-bg-surface);
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  padding: 16px;
+}
+.panel-card h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+/* Metric row */
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--color-navy-700);
+  line-height: 1;
+}
+.metric-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+/* Label pill */
+.label-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13px;
+}
+.label-pill:last-child { border-bottom: none; }
+.label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.label-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* ── Accident Alert Banner ── */
+.accident-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--color-red-100);
+  border: 1px solid var(--color-red-500);
+  border-radius: 8px;
+  color: #991B1B;
+  font-size: 13px;
+  font-weight: 500;
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── Gallery ── */
+.gallery-section {
+  padding: 0 24px 40px;
+}
+.gallery-section h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: var(--color-navy-900);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Accident card */
+.accident-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.accident-card:hover {
+  box-shadow: 0 4px 20px rgba(15,32,64,0.12);
+  transform: translateY(-2px);
+}
+.card-thumb {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--color-red-500);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+.card-body { padding: 12px 14px 14px; }
+.card-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+.card-conf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.conf-bar {
+  height: 3px;
+  background: var(--color-amber-500);
+  border-radius: 2px;
+  flex: 1;
+  max-width: 80px;
+}
+
+/* ── Action Buttons ── */
+.action-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  border: none;
+  outline: none;
+}
+.btn-primary {
+  background: var(--color-navy-700);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--color-navy-900); }
+
+.btn-secondary {
+  background: var(--color-bg-surface);
+  color: var(--color-navy-700);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover { border-color: var(--color-navy-500); }
+
+.btn-danger {
+  background: var(--color-red-100);
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+.btn-danger:hover { background: #FEE2E2; }
+
+.btn-active {
+  outline: 2px solid var(--color-navy-500);
+  outline-offset: 2px;
+}

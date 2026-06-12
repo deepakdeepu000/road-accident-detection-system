@@ -1,0 +1,16 @@
+# ── Core server ───────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9        # needed for UploadFile / multipart form data
+
+# ── YOLO inference ─────────────────────────────────────────────────────────────
+ultralytics>=8.2.0             # YOLO11m (and all v8/v11 variants)
+torch>=2.1.0                   # PyTorch – installs CPU version by default
+                               # For CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# ── Computer vision ────────────────────────────────────────────────────────────
+opencv-python-headless>=4.9.0  # headless: no GUI, safe for servers
+numpy>=1.26.0
+
+# ── Optional but recommended ───────────────────────────────────────────────────
+# pillow>=10.0.0               # ultralytics uses PIL for some ops; usually auto-installed
